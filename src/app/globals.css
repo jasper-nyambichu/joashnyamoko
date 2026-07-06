@@ -1,0 +1,553 @@
+/* ─────────────────────────────────────────────
+   PREMIUM DESIGN SYSTEM — Single Source of Truth
+   Fonts    : Outfit (display/headings) · DM Sans (body)
+   Palette  : Charcoal #1e2a22 · Emerald #2e7d52 · Gold #b8973a
+   Motion   : AOS fade-ups · Parallax heroes · Card hovers
+   ───────────────────────────────────────────── */
+
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap");
+
+@import "tailwindcss";
+
+/* ── AOS (Animate On Scroll) ── */
+@import "aos/dist/aos.css";
+
+@theme {
+  /* ── Brand Palette ── */
+  --color-charcoal:          #1e2a22;
+  --color-charcoal-light:    #2c3d32;
+  --color-charcoal-muted:    #3d5244;
+
+  --color-emerald:           #2e7d52;
+  --color-emerald-light:     #3a9966;
+  --color-emerald-dark:      #1f5c3a;
+  --color-emerald-subtle:    #e8f5ee;
+
+  --color-gold:              #b8973a;
+  --color-gold-light:        #d4b04a;
+  --color-gold-dark:         #8a6f28;
+  --color-gold-subtle:       #fdf8ec;
+
+  /* ── Semantic aliases (keep existing class names working) ── */
+  --color-primary:                  #2e7d52;
+  --color-primary-container:        #3a9966;
+  --color-primary-fixed:            #a8e6c1;
+  --color-primary-fixed-dim:        #7dd4a0;
+  --color-on-primary:               #ffffff;
+  --color-on-primary-container:     #f0fdf6;
+  --color-on-primary-fixed:         #0a2e1a;
+  --color-on-primary-fixed-variant: #1f5c3a;
+  --color-inverse-primary:          #7dd4a0;
+
+  --color-secondary:                #b8973a;
+  --color-secondary-container:      #d4b04a;
+  --color-secondary-fixed:          #fdf0c8;
+  --color-secondary-fixed-dim:      #f5e09a;
+  --color-on-secondary:             #ffffff;
+  --color-on-secondary-container:   #3d2a00;
+  --color-on-secondary-fixed:       #2a1e00;
+  --color-on-secondary-fixed-variant: #6b5200;
+
+  --color-tertiary:                 #1e2a22;
+  --color-tertiary-container:       #2c3d32;
+  --color-tertiary-fixed:           #d4e8da;
+  --color-tertiary-fixed-dim:       #b0d4bc;
+  --color-on-tertiary:              #ffffff;
+  --color-on-tertiary-container:    #f0f8f2;
+  --color-on-tertiary-fixed:        #0a1a0e;
+  --color-on-tertiary-fixed-variant: #1a3022;
+
+  --color-surface:                  #f8faf9;
+  --color-surface-dim:              #dde8e2;
+  --color-surface-bright:           #ffffff;
+  --color-surface-variant:          #e4ede8;
+  --color-surface-tint:             #2e7d52;
+  --color-surface-container:        #eef4f0;
+  --color-surface-container-low:    #f4f8f6;
+  --color-surface-container-high:   #e4ede8;
+  --color-surface-container-highest:#d8e6de;
+  --color-surface-container-lowest: #ffffff;
+  --color-on-surface:               #1e2a22;
+  --color-on-surface-variant:       #3d5244;
+  --color-inverse-surface:          #1e2a22;
+  --color-inverse-on-surface:       #f0f8f2;
+
+  --color-background:               #f8faf9;
+  --color-on-background:            #1e2a22;
+
+  --color-outline:                  #5a7a64;
+  --color-outline-variant:          #b0caba;
+
+  --color-error:                    #ba1a1a;
+  --color-error-container:          #ffdad6;
+  --color-on-error:                 #ffffff;
+  --color-on-error-container:       #93000a;
+
+  /* ── Spacing ── */
+  --spacing-base:               16px;
+  --spacing-gutter:             28px;
+  --spacing-section-gap:        96px;
+  --spacing-section-gap-mobile: 56px;
+  --spacing-margin-mobile:      16px;
+  --spacing-container-max:      1320px;
+
+  /* ── Border Radius ── */
+  --radius-DEFAULT: 0.375rem;
+  --radius-lg:      0.625rem;
+  --radius-xl:      1rem;
+  --radius-2xl:     1.5rem;
+  --radius-full:    9999px;
+
+  /* ── Font Families ── */
+  --font-display-lg:        "Outfit", sans-serif;
+  --font-headline-lg:       "Outfit", sans-serif;
+  --font-headline-md:       "Outfit", sans-serif;
+  --font-headline-sm:       "Outfit", sans-serif;
+  --font-headline-lg-mobile:"Outfit", sans-serif;
+  --font-body-lg:           "DM Sans", sans-serif;
+  --font-body-md:           "DM Sans", sans-serif;
+  --font-label-lg:          "DM Sans", sans-serif;
+  --font-label-md:          "DM Sans", sans-serif;
+
+  /* ── Font Sizes ── */
+  --text-display-lg:                  72px;
+  --text-display-lg--line-height:     1.05;
+  --text-display-lg--letter-spacing:  -0.03em;
+  --text-display-lg--font-weight:     800;
+
+  --text-headline-lg:                 52px;
+  --text-headline-lg--line-height:    1.15;
+  --text-headline-lg--letter-spacing: -0.02em;
+  --text-headline-lg--font-weight:    700;
+
+  --text-headline-lg-mobile:          34px;
+  --text-headline-lg-mobile--line-height:  1.2;
+  --text-headline-lg-mobile--font-weight:  700;
+
+  --text-headline-md:                 34px;
+  --text-headline-md--line-height:    1.25;
+  --text-headline-md--font-weight:    700;
+
+  --text-headline-sm:                 24px;
+  --text-headline-sm--line-height:    1.35;
+  --text-headline-sm--font-weight:    600;
+
+  --text-body-lg:                     18px;
+  --text-body-lg--line-height:        1.7;
+  --text-body-lg--font-weight:        400;
+
+  --text-body-md:                     16px;
+  --text-body-md--line-height:        1.65;
+  --text-body-md--font-weight:        400;
+
+  --text-label-lg:                    13px;
+  --text-label-lg--line-height:       1.2;
+  --text-label-lg--letter-spacing:    0.08em;
+  --text-label-lg--font-weight:       600;
+
+  --text-label-md:                    11px;
+  --text-label-md--line-height:       1.2;
+  --text-label-md--font-weight:       500;
+}
+
+/* ─────────────────────────────────────────────
+   BASE
+   ───────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  background-color: #f8faf9;
+  color: #1e2a22;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Outfit", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* ─────────────────────────────────────────────
+   MATERIAL SYMBOLS
+   ───────────────────────────────────────────── */
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  vertical-align: middle;
+}
+
+/* ─────────────────────────────────────────────
+   SCRIMS & OVERLAYS
+   ───────────────────────────────────────────── */
+.hero-scrim {
+  background: linear-gradient(
+    to top,
+    rgba(30, 42, 34, 0.92) 0%,
+    rgba(30, 42, 34, 0.45) 45%,
+    transparent 100%
+  );
+}
+.scrim-bottom {
+  background: linear-gradient(
+    to top,
+    rgba(30, 42, 34, 0.88) 0%,
+    rgba(30, 42, 34, 0.0) 65%
+  );
+}
+.scrim-hero {
+  background: linear-gradient(
+    0deg,
+    rgba(30, 42, 34, 0.85) 0%,
+    rgba(30, 42, 34, 0.0) 65%
+  );
+}
+.scrim-gradient {
+  background: linear-gradient(
+    to top,
+    rgba(30, 42, 34, 0.88) 0%,
+    rgba(30, 42, 34, 0.45) 50%,
+    rgba(30, 42, 34, 0.0) 100%
+  );
+}
+
+/* ─────────────────────────────────────────────
+   GLASS CARD
+   ───────────────────────────────────────────── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(46, 125, 82, 0.15);
+  box-shadow: 0 4px 24px rgba(30, 42, 34, 0.07);
+}
+
+/* ─────────────────────────────────────────────
+   GOLD ACCENT LINE  (magazine divider)
+   ───────────────────────────────────────────── */
+.gold-rule {
+  display: block;
+  width: 56px;
+  height: 3px;
+  background: linear-gradient(90deg, #b8973a, #d4b04a);
+  border-radius: 2px;
+  margin-top: 12px;
+}
+
+/* ─────────────────────────────────────────────
+   SECTION LABEL  (eyebrow text)
+   ───────────────────────────────────────────── */
+.section-label {
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #b8973a;
+}
+
+/* ─────────────────────────────────────────────
+   PREMIUM CARD HOVER
+   ───────────────────────────────────────────── */
+.card-premium {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.card-premium:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 48px rgba(30, 42, 34, 0.14),
+              0 4px 12px rgba(46, 125, 82, 0.1);
+}
+
+/* ─────────────────────────────────────────────
+   PARALLAX HERO
+   ───────────────────────────────────────────── */
+.parallax-bg {
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+}
+@media (max-width: 768px) {
+  /* Disable parallax on mobile — performance */
+  .parallax-bg {
+    background-attachment: scroll;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   GOLD BUTTON
+   ───────────────────────────────────────────── */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #b8973a 0%, #d4b04a 60%, #b8973a 100%);
+  background-size: 200% auto;
+  color: #ffffff;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 14px 36px;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  transition: background-position 0.4s ease,
+              transform 0.2s ease,
+              box-shadow 0.2s ease;
+  box-shadow: 0 4px 18px rgba(184, 151, 58, 0.35);
+}
+.btn-gold:hover {
+  background-position: right center;
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 28px rgba(184, 151, 58, 0.45);
+}
+.btn-gold:active {
+  transform: scale(0.97);
+}
+
+/* ─────────────────────────────────────────────
+   EMERALD BUTTON
+   ───────────────────────────────────────────── */
+.btn-emerald {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #2e7d52;
+  color: #ffffff;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 14px 36px;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.25s ease,
+              transform 0.2s ease,
+              box-shadow 0.2s ease;
+  box-shadow: 0 4px 18px rgba(46, 125, 82, 0.3);
+}
+.btn-emerald:hover {
+  background: #3a9966;
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 28px rgba(46, 125, 82, 0.4);
+}
+.btn-emerald:active {
+  transform: scale(0.97);
+}
+
+/* ─────────────────────────────────────────────
+   MAGAZINE SECTION DIVIDER
+   ───────────────────────────────────────────── */
+.mag-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 48px;
+}
+.mag-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(184,151,58,0.4), transparent);
+}
+
+/* ─────────────────────────────────────────────
+   STAT CARD  (magazine-style metric block)
+   ───────────────────────────────────────────── */
+.stat-card {
+  border-left: 3px solid #b8973a;
+  padding-left: 20px;
+}
+.stat-card .stat-number {
+  font-family: "Outfit", sans-serif;
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1;
+  color: #2e7d52;
+  letter-spacing: -0.03em;
+}
+.stat-card .stat-label {
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #3d5244;
+  margin-top: 4px;
+}
+
+/* ─────────────────────────────────────────────
+   NAV LINK UNDERLINE ANIMATION
+   ───────────────────────────────────────────── */
+.nav-link {
+  position: relative;
+  font-family: "DM Sans", sans-serif;
+  font-weight: 500;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #b8973a;
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* ─────────────────────────────────────────────
+   IMAGE ZOOM WRAPPER  (card images)
+   ───────────────────────────────────────────── */
+.img-zoom {
+  overflow: hidden;
+}
+.img-zoom img,
+.img-zoom > span > img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.img-zoom:hover img,
+.img-zoom:hover > span > img {
+  transform: scale(1.07);
+}
+
+/* ─────────────────────────────────────────────
+   BADGE  (status pill)
+   ───────────────────────────────────────────── */
+.badge-emerald {
+  background: #2e7d52;
+  color: #ffffff;
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 9999px;
+}
+.badge-gold {
+  background: linear-gradient(135deg, #b8973a, #d4b04a);
+  color: #ffffff;
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 9999px;
+}
+.badge-charcoal {
+  background: #1e2a22;
+  color: #ffffff;
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 9999px;
+}
+
+/* ─────────────────────────────────────────────
+   QUOTE BLOCK
+   ───────────────────────────────────────────── */
+.quote-premium {
+  border-left: 4px solid #b8973a;
+  padding: 20px 28px;
+  background: linear-gradient(135deg, rgba(184,151,58,0.06), rgba(46,125,82,0.04));
+  border-radius: 0 12px 12px 0;
+  font-family: "Outfit", sans-serif;
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #1e2a22;
+}
+
+/* ─────────────────────────────────────────────
+   FOOTER LINK HOVER
+   ───────────────────────────────────────────── */
+.footer-link {
+  color: #b0caba;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  transition: color 0.2s ease;
+}
+.footer-link:hover {
+  color: #d4b04a;
+}
+
+/* ─────────────────────────────────────────────
+   FORM INPUTS  (premium style)
+   ───────────────────────────────────────────── */
+.input-premium {
+  width: 100%;
+  padding: 12px 18px;
+  border: 1.5px solid #b0caba;
+  border-radius: 10px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  color: #1e2a22;
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.input-premium:focus {
+  border-color: #2e7d52;
+  box-shadow: 0 0 0 3px rgba(46, 125, 82, 0.12);
+}
+.input-premium::placeholder {
+  color: #8aaa96;
+}
+
+/* ─────────────────────────────────────────────
+   PROGRESS BAR
+   ───────────────────────────────────────────── */
+.progress-bar {
+  height: 8px;
+  border-radius: 9999px;
+  background: rgba(255,255,255,0.15);
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #b8973a, #d4b04a);
+  transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ─────────────────────────────────────────────
+   CAROUSEL DOT INDICATORS
+   ───────────────────────────────────────────── */
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: rgba(255,255,255,0.4);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.carousel-dot.active {
+  width: 28px;
+  background: #b8973a;
+}
